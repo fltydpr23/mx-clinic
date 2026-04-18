@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MX Skin and Laser Clinic | Advanced Skin & Laser in Leeds</title>
+    <meta name="description" content="Leeds' premier destination for advanced skin treatments and laser hair removal. Expert care led by NHS Pharmacist Prescribers. 4.9★ Google Rating.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #B08D57; /* Gold/Champagne */
+            --primary-dark: #8E6F3E;
+            --bg: #FAFAFA;
+            --surface: #FFFFFF;
+            --text: #1A1A1A;
+            --muted: #707070;
+            --white: #FFFFFF;
+            --black: #000000;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 4px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(176, 141, 87, 0.2);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        /* Scroll Progress */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--primary);
+            z-index: 9999;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(250, 250, 250, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-ctas {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        #nav-book-btn {
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        #nav-book-btn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text);
+            transition: var(--transition);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 90px;
+            position: relative;
+            background: radial-gradient(circle at 80% 20%, #F5F1E9 0%, #FAFAFA 100%);
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(40px, 6vw, 72px);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--muted);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-proof-small {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .stars {
+            color: #FFD700;
+        }
+
+        .urgency-line {
+            font-size: 12px;
+            color: #C0392B;
+            font-weight: 600;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-stats {
+            margin-top: 60px;
+            display: flex;
+            gap: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 40px;
+            color: var(--primary);
+        }
+
+        .stat-item span {
+            font-size: 14px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-visual .placeholder-img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, #E0D4C3 0%, #C8B69A 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-visual .placeholder-img::after {
+            content: "";
+            position: absolute;
+            inset: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Trust Marquee */
+        .trust-marquee {
+            background: var(--text);
+            color: var(--white);
+            padding: 30px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+
+        .marquee-item {
+            display: inline-block;
+            margin-right: 60px;
+            font-size: 18px;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .marquee-item span {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Why Choose Us */
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .why-card {
+            background: var(--surface);
+            padding: 50px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .why-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .numeral {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 80px;
+            font-family: 'Cormorant Garamond', serif;
+            color: rgba(176, 141, 87, 0.1);
+            font-weight: 700;
+        }
+
+        .why-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        /* Treatments */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .treatment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .treatment-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .treatment-img {
+            aspect-ratio: 16/9;
+            background: #EEE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            color: var(--muted);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .treatment-body {
+            padding: 40px;
+            flex-grow: 1;
+        }
+
+        .treatment-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .treatment-body h3 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .treatment-body p {
+            color: var(--muted);
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .treatment-price {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        /* Full Menu */
+        .menu-container {
+            background: #F2F2F2;
+            padding: 80px 0;
+        }
+
+        .menu-category {
+            margin-bottom: 60px;
+        }
+
+        .menu-category h3 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding-bottom: 15px;
+        }
+
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px 60px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 10px 0;
+            border-bottom: 1px dotted rgba(0,0,0,0.1);
+        }
+
+        .item-name {
+            font-weight: 500;
+        }
+
+        .item-price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--text);
+            color: var(--white);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 4px;
+        }
+
+        .testimonial-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-info h4 {
+            font-size: 18px;
+        }
+
+        .author-info span {
+            font-size: 12px;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .social-proof-strip {
+            margin-top: 80px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 40px;
+        }
+
+        /* About */
+        .about-inner {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 80px;
+            align-items: center;
+        }
+
+        .qual-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .qual-pill {
+            padding: 8px 16px;
+            background: rgba(176, 141, 87, 0.1);
+            color: var(--primary-dark);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .about-content {
+            flex-grow: 1;
+        }
+
+        .practitioner-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .practitioner-card {
+            background: var(--white);
+            border: 1px solid rgba(0,0,0,0.05);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .practitioner-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .practitioner-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            background: #EEE;
+        }
+
+        .practitioner-info h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .practitioner-info .role {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .practitioner-info ul {
+            text-align: left;
+            font-size: 12px;
+            color: var(--muted);
+            list-style: disc;
+            padding-left: 20px;
+        }
+
+        .practitioner-info ul li {
+            margin-bottom: 5px;
+        }
+
+        /* Booking */
+        .booking-section {
+            background: radial-gradient(circle at 0% 100%, #F5F1E9 0%, #FAFAFA 100%);
+        }
+
+        .booking-inner {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+        }
+
+        .step-list {
+            position: relative;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .step-num {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .offer-strip {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 15px 30px;
+            font-size: 14px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .booking-form {
+            background: var(--white);
+            padding: 50px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #DDD;
+            border-radius: 4px;
+            font-family: inherit;
+            background: var(--bg);
+        }
+
+        /* FAQ */
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #EEE;
+        }
+
+        .faq-question {
+            padding: 25px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question h4 {
+            font-size: 20px;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            color: var(--muted);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 25px;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .contact-info-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 4px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .info-card svg {
+            color: var(--primary);
+        }
+
+        .map-wrapper {
+            height: 100%;
+            min-height: 400px;
+            background: #EEE;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: var(--white);
+            padding: 80px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 30px;
+            font-size: 20px;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links ul li a {
+            color: #AAA;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Mechanical Parts */
+        .fab-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        .sticky-mobile-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--white);
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid #EEE;
+            z-index: 999;
+        }
+
+        .mobile-cta {
+            padding: 15px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border-right: 1px solid #EEE;
+            color: var(--text);
+        }
+
+        /* Exit Popup */
+        #exit-popup {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .popup-content {
+            background: var(--white);
+            padding: 60px;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-inner, .treatment-grid, .menu-list, .about-inner, .booking-inner {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero {
+                height: auto;
+                padding-bottom: 80px;
+            }
+            .hero-inner {
+                text-align: center;
+            }
+            .hero-ctas, .hero-stats {
+                justify-content: center;
+            }
+            .hero-visual {
+                order: -1;
+            }
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-header h2 { font-size: 36px; }
+            .sticky-mobile-bar { display: grid; }
+            .why-us-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .section-padding { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"></div>
+
+    <nav id="main-nav">
+        <div class="container nav-inner">
+            <a href="#" class="logo">MX SKIN & LASER</a>
+            
+            <ul class="nav-links">
+                <li><a href="#treatments">Treatments</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Location</a></li>
+            </ul>
+
+            <div class="nav-ctas">
+                <a href="tel:01132988087" class="btn btn-outline" style="padding: 10px 20px;">Call Clinic</a>
+                <a href="#booking" id="nav-book-btn" class="btn btn-primary" style="padding: 10px 20px;">Book Now</a>
+                <div class="hamburger" id="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-inner">
+            <div class="hero-content reveal">
+                <div class="social-proof-small">
+                    <span class="stars">★★★★★</span>
+                    <span><strong>4.9/5</strong> (121+ Patient Reviews)</span>
+                </div>
+                <h1>Struggling with <span class="serif">stubborn skin</span> or unwanted hair?</h1>
+                <p>Welcome to Leeds' premier clinical destination. We combine advanced laser technology with NHS-standard safety to deliver visible results that last.</p>
+                
+                <div class="hero-ctas">
+                    <a href="#booking" class="btn btn-primary">Start Your Journey</a>
+                    <a href="#treatments" class="btn btn-outline">Explore Treatments</a>
+                </div>
+                
+                <p class="urgency-line">Limited appointments remaining this week &bull; Usually fills by 5 PM daily</p>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="15">0</h3>
+                        <span>Years Experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="2500">0</h3>
+                        <span>Happy Clients</span>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="98">0</h3>
+                        <span>Success Rate %</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal">
+                <img src="img/interior.jpg" alt="MX Skin Clinic Reception" class="hero-img" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 4px;">
+                <style>
+                    .hero-visual { position: relative; }
+                    .hero-visual::after {
+                        content: "";
+                        position: absolute;
+                        inset: 20px;
+                        border: 1px solid rgba(255,255,255,0.3);
+                        pointer-events: none;
+                    }
+                </style>
+            </div>
+        </div>
+    </header>
+
+    <div class="trust-marquee">
+        <div class="marquee-content">
+            <div class="marquee-item"><span>+</span> NHS PHARMACIST SUPERVISED</div>
+            <div class="marquee-item"><span>+</span> VTCT CERTIFIED CLINICIANS</div>
+            <div class="marquee-item"><span>+</span> HYDRAFACIAL™ OFFICIAL PARTNER</div>
+            <div class="marquee-item"><span>+</span> 0% INTEREST FINANCING</div>
+            <div class="marquee-item"><span>+</span> AWARD-WINNING CARE</div>
+            <div class="marquee-item"><span>+</span> BESPOKE TREATMENT PLANS</div>
+            <!-- Duplicate for loop -->
+            <div class="marquee-item"><span>+</span> NHS PHARMACIST SUPERVISED</div>
+            <div class="marquee-item"><span>+</span> VTCT CERTIFIED CLINICIANS</div>
+            <div class="marquee-item"><span>+</span> HYDRAFACIAL™ OFFICIAL PARTNER</div>
+            <div class="marquee-item"><span>+</span> 0% INTEREST FINANCING</div>
+            <div class="marquee-item"><span>+</span> AWARD-WINNING CARE</div>
+            <div class="marquee-item"><span>+</span> BESPOKE TREATMENT PLANS</div>
+        </div>
+    </div>
+
+    <section class="section-padding reveal" id="why-choose-us">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Trust <span class="serif">Your Skin</span> to Us?</h2>
+                <p>We solve the common fears clients have about skin and laser treatments through expertise and transparency.</p>
+            </div>
+            
+            <div class="why-us-grid">
+                <div class="why-card">
+                    <span class="numeral">01</span>
+                    <h3>Medical Supervision</h3>
+                    <p>Unlike standard salons, our aesthetic treatments are supervised by an NHS Pharmacist Prescriber (Samira Maghzal), ensuring medical-grade safety and precision.</p>
+                </div>
+                <div class="why-card">
+                    <span class="numeral">02</span>
+                    <h3>The Extraction Experts</h3>
+                    <p>Our clients specifically rave about our gentle but thorough facial extractions. We don't just "apply products"; we clear your skin from within.</p>
+                </div>
+                <div class="why-card">
+                    <span class="numeral">03</span>
+                    <h3>0% Interest Financing</h3>
+                    <p>Great skin shouldn't be a financial burden. We offer affordable payment solutions so you can start your plan now and spread the cost.</p>
+                </div>
+                <div class="why-card">
+                    <span class="numeral">04</span>
+                    <h3>Redeemable Consultation</h3>
+                    <p>The £20 consultation fee is fully redeemable against any treatment. Essentially, your professional skin assessment is free when you start your journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal" id="treatments">
+        <div class="container">
+            <div class="section-header">
+                <h2>Signature <span class="serif">Treatments</span></h2>
+                <p>Curated advanced procedures designed for maximum efficacy and minimal downtime.</p>
+            </div>
+
+            <div class="treatment-grid">
+                <!-- Treatment 1 -->
+                <div class="treatment-card">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1200" alt="Hydrafacial Treatment" style="width: 100%; aspect-ratio: 16/9; object-fit: cover;">
+                    <div class="treatment-body">
+                        <span class="treatment-label">Bestseller</span>
+                        <h3>Hydrafacial™ Treatment</h3>
+                        <p>The ultimate multi-step skin detox. Cleanses, exfoliates, extracts, and hydrates simultaneously for an instant, red-carpet glow.</p>
+                        <span class="treatment-price">From £95</span>
+                        <a href="#booking" class="btn btn-primary">Book Treatment</a>
+                    </div>
+                </div>
+
+                <!-- Treatment 2 -->
+                <div class="treatment-card">
+                    <img src="https://images.pexels.com/photos/3762466/pexels-photo-3762466.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Laser Hair Removal" style="width: 100%; aspect-ratio: 16/9; object-fit: cover;">
+                    <div class="treatment-body">
+                        <span class="treatment-label">Laser Technology</span>
+                        <h3>Laser Hair Removal</h3>
+                        <p>Medical-grade laser technology targeting the root for long-term reduction. Safe for various skin types and incredibly effective.</p>
+                        <span class="treatment-price">From £39</span>
+                        <a href="#booking" class="btn btn-primary">Book Treatment</a>
+                    </div>
+                </div>
+
+                <!-- Treatment 3 -->
+                <div class="treatment-card">
+                    <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?q=80&w=1200" alt="Global Eyecon Eye Treatment" style="width: 100%; aspect-ratio: 16/9; object-fit: cover;">
+                    <div class="treatment-body">
+                        <span class="treatment-label">Specialized</span>
+                        <h3>Dark Circles Treatment</h3>
+                        <p>Our signature Global Eyecon treatment targets pigmentation, wrinkles, and fatigue in the delicate eye area with clinical precision.</p>
+                        <span class="treatment-price">From £110</span>
+                        <a href="#booking" class="btn btn-primary">Book Treatment</a>
+                    </div>
+                </div>
+
+                <!-- Treatment 4 -->
+                <div class="treatment-card">
+                    <img src="https://images.pexels.com/photos/3985330/pexels-photo-3985330.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Bespoke Acne Program" style="width: 100%; aspect-ratio: 16/9; object-fit: cover;">
+                    <div class="treatment-body">
+                        <span class="treatment-label">Dermatology</span>
+                        <h3>Bespoke Acne Program</h3>
+                        <p>A multi-modality approach including chemical peels and LED therapy to clear active breakouts and prevent future scarring.</p>
+                        <span class="treatment-price">Custom Pricing</span>
+                        <a href="#booking" class="btn btn-primary">Get Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-container reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>Full <span class="serif">Treatment</span> Menu</h2>
+                <p>Transparent pricing, no hidden costs. All consultations are redeemable.</p>
+            </div>
+
+            <div class="menu-category">
+                <h3>Skin & Facials</h3>
+                <div class="menu-list">
+                    <div class="menu-item"><span class="item-name">Hydrafacial Treatment</span> <span class="item-price">£95</span></div>
+                    <div class="menu-item"><span class="item-name">Classic Facial (45 min)</span> <span class="item-price">£50</span></div>
+                    <div class="menu-item"><span class="item-name">Microdermabrasion</span> <span class="item-price">£58</span></div>
+                    <div class="menu-item"><span class="item-name">Carboxytherapy Facial</span> <span class="item-price">£70</span></div>
+                    <div class="menu-item"><span class="item-name">Ultrasonic Skin Tightening</span> <span class="item-price">£68</span></div>
+                    <div class="menu-item"><span class="item-name">Chemical Peels</span> <span class="item-price">From £68</span></div>
+                    <div class="menu-item"><span class="item-name">LED Light Therapy</span> <span class="item-price">£35</span></div>
+                    <div class="menu-item"><span class="item-name">Consultation & Patch Test</span> <span class="item-price">£20</span></div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3>Laser Hair Removal</h3>
+                <div class="menu-list">
+                    <div class="menu-item"><span class="item-name">Underarms</span> <span class="item-price">£49</span></div>
+                    <div class="menu-item"><span class="item-name">Bikini Classic</span> <span class="item-price">£39</span></div>
+                    <div class="menu-item"><span class="item-name">Full Legs</span> <span class="item-price">£120</span></div>
+                    <div class="menu-item"><span class="item-name">Hollywood/Brazilian</span> <span class="item-price">£65</span></div>
+                    <div class="menu-item"><span class="item-name">Upper Lip/Chin</span> <span class="item-price">£29</span></div>
+                    <div class="menu-item"><span class="item-name">Back (Upper or Lower)</span> <span class="item-price">£49</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding testimonials reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>Real Results, <span class="serif">Real People</span></h2>
+                <p>Join over 2,500 clients in Leeds who have transformed their confidence at MX.</p>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"The dermatology is very professional. I'm doing laser hair removal and see a difference already. Highly recommend."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Maxine W.</h4>
+                            <span>Verified &bull; Laser Hair Removal</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"Gosia was so gentle, polite and kind... the products felt like an absolute treat. My skin feels brand new."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Google User</h4>
+                            <span>Verified &bull; Facial Treatment</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"Visible results for my acne after just one session. The extraction was the best I've ever had."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>A. Hussain</h4>
+                            <span>Verified &bull; Acne Treatment</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"Professional, clean, and results-driven. These ladies know exactly what they are doing."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Sarah L.</h4>
+                            <span>Verified &bull; Chemical Peel</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"I was nervous about laser, but the patch test and consultation put me completely at ease."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>J. Thompson</h4>
+                            <span>Verified &bull; Laser Hair Removal</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"0% interest financing made it so easy to get the full course of treatments I needed."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Emily R.</h4>
+                            <span>Verified &bull; Hydrafacial</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="social-proof-strip">
+                <div class="stat-item">
+                    <h3 class="counter" data-target="121">0</h3>
+                    <span>Google Reviews</span>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="49">0</h3>
+                    <span>Avg Rating (4.9/5)</span>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="99">0</h3>
+                    <span>Client Satisfaction %</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="treatment-label">Expertise & Care</span>
+                <h2>Meet the <span class="serif">Clinical Experts</span></h2>
+                <p>Skincare at MX is clinical, not just cosmetic. Our specialists combine medical knowledge with advanced aesthetic tech.</p>
+            </div>
+
+            <div class="practitioner-grid">
+                <!-- Emilia -->
+                <div class="practitioner-card">
+                    <img src="img/emilia.png" alt="Emilia Alijeva" class="practitioner-img">
+                    <div class="practitioner-info">
+                        <h4>Emilia Alijeva</h4>
+                        <span class="role">Senior Therapist & Practitioner</span>
+                        <ul>
+                            <li>Advanced Aesthetic Practitioner</li>
+                            <li>Laser & Acne Specialist</li>
+                            <li>Chemical Peeling Expert</li>
+                            <li>Level 7 MSc Degree</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Malgorzata -->
+                <div class="practitioner-card">
+                    <img src="img/malgorzata.png" alt="Malgorzata Krajewska" class="practitioner-img">
+                    <div class="practitioner-info">
+                        <h4>Malgorzata Krajewska</h4>
+                        <span class="role">Laser & Skin Therapist</span>
+                        <ul>
+                            <li>Advanced Skin Practitioner</li>
+                            <li>Radio Frequency & Microneedling</li>
+                            <li>Skincare Specialist</li>
+                            <li>Level 3 VTCT Certified</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Samera -->
+                <div class="practitioner-card">
+                    <img src="img/samera.jpg" alt="Samera Mughal" class="practitioner-img">
+                    <div class="practitioner-info">
+                        <h4>Samera Mughal</h4>
+                        <span class="role">NHS Pharmacist Prescriber</span>
+                        <ul>
+                            <li>Pharmacist Prescriber</li>
+                            <li>Aesthetic Practitioner</li>
+                            <li>Medical Oversight</li>
+                            <li>Clinical Safety Lead</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Stephanie -->
+                <div class="practitioner-card">
+                    <img src="img/stephanie.jpg" alt="Stephanie Harrison" class="practitioner-img">
+                    <div class="practitioner-info">
+                        <h4>Stephanie Harrison</h4>
+                        <span class="role">Laser & Massage Specialist</span>
+                        <ul>
+                            <li>Body Treatments Expert</li>
+                            <li>Radio Frequency & Chemical Peels</li>
+                            <li>VTCT Level 3 Certified</li>
+                            <li>Advanced Treatment Therapist</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding booking-section reveal" id="booking">
+        <div class="container booking-inner">
+            <div class="booking-steps">
+                <h2>Start Your <span class="serif">Transformation</span></h2>
+                <p style="margin-bottom: 40px;">Request a call back to discuss your goals. Your £20 consultation is fully redeemable.</p>
+
+                <div class="step-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div>
+                            <h4>Submit Details</h4>
+                            <p>Tell us what you'd like to achieve.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div>
+                            <h4>Expert Call</h4>
+                            <p>We'll call you to discuss the best approach.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div>
+                            <h4>Your Bespoke Plan</h4>
+                            <p>Get a custom roadmap to better skin.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="offer-strip">
+                    ACTIVE OFFER: 10% OFF your first Hydrafacial when you book today!
+                </div>
+            </div>
+
+            <div class="booking-form">
+                <form id="lead-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="form-name" placeholder="E.g. Jane Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="form-phone" placeholder="E.g. 07727 118 885" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Main Concern</label>
+                        <select id="form-concern">
+                            <option>Laser Hair Removal - Face</option>
+                            <option>Laser Hair Removal - Body</option>
+                            <option>Hydrafacial Platinum</option>
+                            <option>Chemical Peels / Skin Detox</option>
+                            <option>Acne / Scarring Treatment</option>
+                            <option>Global Eyecon (Dark Circles)</option>
+                            <option>Microdermabrasion</option>
+                            <option>Ultrasonic Skin Tightening</option>
+                            <option>Carboxytherapy Facial</option>
+                            <option>General Skin Consultation</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Preferred Date</label>
+                            <input type="date" id="form-date">
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Time</label>
+                            <select id="form-time">
+                                <option>Morning (10am - 12pm)</option>
+                                <option>Afternoon (12pm - 4pm)</option>
+                                <option>Evening (4pm - 7:30pm)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Request Consultation</button>
+                    <p style="font-size: 11px; text-align: center; margin-top: 15px; color: var(--muted);">We usually respond within 60 minutes during clinic hours.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently <span class="serif">Asked</span></h2>
+                <p>Common questions answered by our clinical experts.</p>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>How many laser sessions will I need?</h4>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Typically 6-8 sessions are required for optimal hair reduction, depending on the area and hair type. We discuss this in detail during your mandatory patch test.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Is there any downtime for facials?</h4>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most of our facials, including Hydrafacial, have ZERO downtime. You might have slight redness for an hour, but you can return to work immediately.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>What makes you different from a beauty salon?</h4>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We are a clinical practice. This means our treatments are medical-grade, supervised by an NHS Pharmacist Prescriber, and delivered by level 4 certified laser technicians.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Is the consultation fee really redeemable?</h4>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! The £20 fee ensures we can spend dedicated time assessing your skin. This full amount is then taken off the price of your first treatment.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Are the results of laser hair removal permanent?</h4>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Laser hair removal results in "permanent hair reduction." While most hair is gone forever, hormonal changes can occasionally trigger small amounts of regrowth that require a top-up.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Do you offer any payment plans?</h4>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer 0% interest financing through our partners to make advanced skincare accessible for everyone. Ask us during your consult.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal" id="contact" style="background: #FFF;">
+        <div class="container contact-grid">
+            <div class="contact-info">
+                <h2>Visit the <span class="serif">Clinic</span></h2>
+                <p style="margin-bottom: 30px;">Located in Headingley, Leeds. Free on-street parking available nearby.</p>
+                
+                <div class="contact-info-cards">
+                    <div class="info-card">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <div>
+                            <strong>Address</strong>
+                            <p>146 Cardigan Road, Leeds, LS6 1LU</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <div>
+                            <strong>Phone</strong>
+                            <p>0113 298 8087</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <div>
+                            <strong>Mon - Thu</strong>
+                            <p>10:00 AM – 7:30 PM (Mon 10:30)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2355.795920549723!2d-1.578161322823755!3d53.8109150398614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48795de4cb04a02b%3A0x4f392f857f9edd14!2sMX%20Skin%20%26%20Laser%20Clinic!5e0!3m2!1sen!2sin!4v1776511674251!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo" style="color: #FFF; margin-bottom: 20px; display: block;">MX SKIN & LASER</a>
+                    <p style="color: #AAA;">Advanced medical-grade skin treatments and laser hair removal in Headingley, Leeds. Supervised by NHS clinical experts.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Clinical Treatments</h4>
+                    <ul>
+                        <li><a href="#treatments">Hydrafacial</a></li>
+                        <li><a href="#treatments">Laser Hair Removal</a></li>
+                        <li><a href="#treatments">Chemical Peels</a></li>
+                        <li><a href="#treatments">Global Eyecon</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Clinic Information</h4>
+                    <ul>
+                        <li><a href="#about">Our Team</a></li>
+                        <li><a href="#faq">FAQs</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#booking">Book Appointment</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 MX Skin and Laser Clinic Leeds. All rights reserved. Registered Practitioner.
+            </div>
+        </div>
+    </footer>
+
+    <!-- FAB & Sticky Mobile -->
+    <a href="https://wa.me/447727118885" class="fab-whatsapp">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.937 3.659 1.432 5.631 1.432h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.415-8.412"></path></svg>
+    </a>
+
+    <div class="sticky-mobile-bar">
+        <a href="tel:01132988087" class="mobile-cta">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            Call
+        </a>
+        <a href="#booking" class="mobile-cta">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Book
+        </a>
+        <a href="https://wa.me/447727118885" class="mobile-cta">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            Consult
+        </a>
+    </div>
+
+    <!-- Exit Popup -->
+    <div id="exit-popup">
+        <div class="popup-content">
+            <span class="close-popup">&times;</span>
+            <h2 class="serif" style="font-size: 32px; margin-bottom: 20px;">Wait! Thinking about <span style="color:var(--primary);">glowing skin?</span></h2>
+            <p style="margin-bottom: 30px;">Don't leave without your free skin assessment. Book your £20 consult now and it's fully redeemable against any treatment.</p>
+            <a href="#booking" class="btn btn-primary close-popup-link">Claim My Redemption</a>
+            <p style="margin-top: 20px; font-size: 12px; color: var(--muted);">Usually booked 1 week in advance. Grab your spot.</p>
+        </div>
+    </div>
+
+    <script>
+        // Use var and function declarations only (no const/let/arrow)
+        
+        // Scroll Progress
+        window.onscroll = function() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+
+            // Nav Book Button Visibility
+            var navBookBtn = document.getElementById("nav-book-btn");
+            if (winScroll > 600) {
+                navBookBtn.classList.add("visible");
+            } else {
+                navBookBtn.classList.remove("visible");
+            }
+        };
+
+        // Mobile Nav Toggle
+        var navToggle = document.getElementById("nav-toggle");
+        navToggle.onclick = function() {
+            alert("For the best booking experience, please use the sticky bar at the bottom or the 'Book Now' buttons throughout the page.");
+        };
+
+        // Intersection Observer for Reveals
+        var reveals = document.querySelectorAll(".reveal");
+        var observerOptions = {
+            threshold: 0.1
+        };
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                    
+                    // Counter Animation Trigger
+                    var counters = entry.target.querySelectorAll(".counter");
+                    for (var i = 0; i < counters.length; i++) {
+                        animateCounter(counters[i]);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        for (var i = 0; i < reveals.length; i++) {
+            observer.observe(reveals[i]);
+        }
+
+        // Counter Function
+        function animateCounter(counter) {
+            var target = parseInt(counter.getAttribute("data-target"));
+            var count = 0;
+            var speed = target / 100;
+            
+            function updateCount() {
+                count += speed;
+                if (count < target) {
+                    counter.innerText = Math.ceil(count);
+                    setTimeout(updateCount, 20);
+                } else {
+                    var suffix = "+";
+                    if (target === 49) {
+                        counter.innerText = "4.9/5";
+                        return;
+                    }
+                    if (target === 98 || target === 99) suffix = "%";
+                    counter.innerText = target + suffix;
+                }
+            }
+            if (counter.innerText === "0") {
+                updateCount();
+            }
+        }
+
+        // FAQ Toggle
+        var faqQuestions = document.querySelectorAll(".faq-question");
+        for (var j = 0; j < faqQuestions.length; j++) {
+            faqQuestions[j].onclick = function() {
+                this.parentElement.classList.toggle("active");
+            };
+        }
+
+        // Lead Form Submission
+        var leadForm = document.getElementById("lead-form");
+        leadForm.onsubmit = function(e) {
+            e.preventDefault();
+            var name = document.getElementById("form-name").value;
+            var phone = document.getElementById("form-phone").value;
+            var concern = document.getElementById("form-concern").value;
+            var date = document.getElementById("form-date").value;
+            var time = document.getElementById("form-time").value;
+
+            var message = "Hi MX Skin Clinic, I'd like to book a consultation.\n\n" +
+                          "Name: " + name + "\n" +
+                          "Phone: " + phone + "\n" +
+                          "Concern: " + concern + "\n" +
+                          "Preferred Date: " + date + "\n" +
+                          "Preferred Time: " + time;
+
+            var waUrl = "https://wa.me/447727118885?text=" + encodeURIComponent(message);
+            window.open(waUrl, "_blank");
+        };
+
+        // Exit Intent
+        var exitShown = localStorage.getItem("exitShown_mx");
+        if (!exitShown) {
+            document.addEventListener("mouseleave", function(e) {
+                if (e.clientY < 0) {
+                    showExitPopup();
+                }
+            });
+
+            // Mobile inactivity
+            setTimeout(function() {
+                if (window.innerWidth < 768) {
+                    showExitPopup();
+                }
+            }, 45000);
+        }
+
+        function showExitPopup() {
+            document.getElementById("exit-popup").style.display = "flex";
+            localStorage.setItem("exitShown_mx", "true");
+        }
+
+        var closePopups = document.querySelectorAll(".close-popup, .close-popup-link");
+        for (var k = 0; k < closePopups.length; k++) {
+            closePopups[k].onclick = function() {
+                document.getElementById("exit-popup").style.display = "none";
+            };
+        }
+
+        // Smooth Scroll
+        var anchorLinks = document.querySelectorAll('a[href^="#"]');
+        for (var l = 0; l < anchorLinks.length; l++) {
+            anchorLinks[l].onclick = function(e) {
+                var targetId = this.getAttribute("href");
+                if (targetId === "#") return;
+                
+                e.preventDefault();
+                var targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: "smooth"
+                    });
+                }
+            };
+        }
+    </script>
+</body>
+</html>
